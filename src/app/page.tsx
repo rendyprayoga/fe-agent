@@ -2,7 +2,7 @@ import { ChatInterface } from "../components/ChartInterface";
 
 export default function Home() {
   return (
-    <div className="w-full bg-background text-foreground">
+    <div className="w-full bg-background ">
       <div className="container mx-auto max-w-6xl h-screen flex flex-col">
         {/* Header */}
         <header className="py-6 px-4 border-b border-border">
