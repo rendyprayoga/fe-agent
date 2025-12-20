@@ -4,7 +4,7 @@ export async function POST(request: NextRequest) {
   console.log('=== API Route Called ===');
   
   try {
-    // Parse request body dari frontend
+
     let requestBody;
     try {
       requestBody = await request.json();
@@ -29,9 +29,8 @@ export async function POST(request: NextRequest) {
 
     console.log('Processing input_text:', input_text);
     
-    // Format sesuai dengan curl yang berhasil
-    const encodedInput = encodeURIComponent(input_text);
-    const fastApiUrl = `http://127.0.0.1:8001/analyze_stock/?input_text=${encodedInput}`;
+
+    const fastApiUrl = 'http://127.0.0.1:8000/analyze_stock/';
     
     console.log('Calling FastAPI URL:', fastApiUrl);
     
@@ -39,13 +38,15 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'accept': 'application/json',
-        'content-type': 'application/x-www-form-urlencoded'
+        'Authorization': 'Bearer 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',
+        'Content-Type': 'application/json'
       },
-      body: '' // Body kosong seperti di curl
+      body: JSON.stringify({
+        input_text: input_text
+      })
     });
 
     console.log('FastAPI response status:', response.status);
-    console.log('FastAPI response headers:', Object.fromEntries(response.headers.entries()));
 
     if (!response.ok) {
       const errorText = await response.text();
