@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'accept': 'application/json',
-        'Authorization': 'Bearer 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',
+        // 'Authorization': 'Bearer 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',
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
