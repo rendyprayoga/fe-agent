@@ -38,7 +38,6 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers: {
         'accept': 'application/json',
-       
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
